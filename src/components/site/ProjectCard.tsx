@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { CoverFlip } from "@/components/site/CoverFlip";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Badge, Heading, Text } from "@/design-system/my-cozy-library-7c7fd7";
 import { pick, useLanguage } from "@/lib/i18n";
@@ -10,6 +11,7 @@ import { coverSrcSet } from "@/lib/cover-variants";
 export function ProjectCard({ project, large, priority }: { project: Project; large?: boolean; priority?: boolean }) {
   const { lang, t } = useLanguage();
   const [hover, setHover] = useState(false);
+  const frameRef = useRef<HTMLDivElement>(null);
   const cx = useSpring(useMotionValue(0), { stiffness: 400, damping: 30 });
   const cy = useSpring(useMotionValue(0), { stiffness: 400, damping: 30 });
   const x = useMotionValue(0);
@@ -39,6 +41,7 @@ export function ProjectCard({ project, large, priority }: { project: Project; la
     >
       <Link to="/project/$slug" params={{ slug: project.slug }} className="group block">
         <div
+          ref={frameRef}
           onMouseEnter={() => setHover(true)}
           onMouseLeave={() => setHover(false)}
           onMouseMove={(e) => {
@@ -58,6 +61,7 @@ export function ProjectCard({ project, large, priority }: { project: Project; la
             decoding="async"
             className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
           />
+          <CoverFlip project={project} hover={hover} target={frameRef} />
           <AnimatePresence>
             {hover && (
               <motion.div

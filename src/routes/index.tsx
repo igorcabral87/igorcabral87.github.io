@@ -230,9 +230,11 @@ function SocialLinks() {
               ["LinkedIn", s?.linkedin],
               ["Instagram", s?.instagram],
             ].map(([label, url]) => url ? (
-              <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={String(label)} title={String(label)} className="flex h-14 w-14 items-center justify-center rounded-pill border border-border bg-transparent text-paper transition-colors hover:bg-surface-raised hover:text-accent-yellow focus-visible:outline-2 focus-visible:outline-accent-lime">
-                <SocialIcon name={String(label)} />
-              </a>
+              <Magnetic key={label}>
+                <a href={url} target="_blank" rel="noreferrer" aria-label={String(label)} title={String(label)} className="flex h-14 w-14 items-center justify-center rounded-pill border border-border bg-transparent text-paper transition-colors hover:border-accent-yellow hover:bg-accent-yellow hover:text-on-accent focus-visible:outline-2 focus-visible:outline-accent-lime">
+                  <SocialIcon name={String(label)} />
+                </a>
+              </Magnetic>
             ) : null)}
     </div>
   );

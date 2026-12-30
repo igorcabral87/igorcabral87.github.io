@@ -198,11 +198,24 @@ function ProjectContent() {
                 </div>
               </>
             )}
-            <motion.div key={open} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} onClick={(e) => e.stopPropagation()} className="flex h-full max-w-full items-center">
+            <motion.div
+              key={open}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              onClick={(e) => e.stopPropagation()}
+              drag={images.length > 1 && !isVideo(images[open]) ? "x" : false}
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={0.6}
+              onDragEnd={(_, info) => {
+                if (Math.abs(info.offset.x) < 60) return;
+                setOpen((open + (info.offset.x < 0 ? 1 : -1) + images.length) % images.length);
+              }}
+              className="flex h-full max-w-full items-center"
+            >
               {isVideo(images[open]) ? (
                 <video src={images[open]} aria-label={projectMediaAlt(p, images[open], lang)} autoPlay loop muted playsInline controls className="max-h-full max-w-full" />
               ) : (
-                <img src={images[open]} alt={projectMediaAlt(p, images[open], lang)} className="max-h-full max-w-full object-contain" />
+                <img src={images[open]} alt={projectMediaAlt(p, images[open], lang)} draggable={false} className="max-h-full max-w-full object-contain" />
               )}
             </motion.div>
           </motion.div>
