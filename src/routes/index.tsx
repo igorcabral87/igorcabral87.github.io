@@ -106,7 +106,6 @@ function HomeContent() {
 
       <motion.main initial="hidden" animate={intro ? "hidden" : "show"} variants={stagger}>
         <Hero />
-        <BriefingCta compact />
         <Works />
         
         <ExperienceSection />

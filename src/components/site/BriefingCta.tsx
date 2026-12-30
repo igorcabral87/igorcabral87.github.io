@@ -2,15 +2,15 @@ import { Link } from "@tanstack/react-router";
 import { Card, Heading, Text } from "@/design-system/my-cozy-library-7c7fd7";
 import { useLanguage } from "@/lib/i18n";
 
-/** Call to action to the briefing. `compact` is the lower version used at the top of the home page. */
-export function BriefingCta({ compact = false }: { compact?: boolean }) {
+/** Call to action to the briefing. */
+export function BriefingCta() {
   const { t } = useLanguage();
   return (
     <div className="mx-auto max-w-7xl px-6 py-6 md:py-10">
-      <Card variant="surface" className={`flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between ${compact ? "p-6 md:p-8" : "p-8 md:p-14"}`}>
+      <Card variant="surface" className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between p-8 md:p-14">
         <div>
-          <Heading level={compact ? 3 : 2} uppercase>{t.ctaTitle}</Heading>
-          {!compact && <Text variant="lead" className="mt-4 text-muted-foreground">{t.ctaText}</Text>}
+          <Heading level={2} uppercase>{t.ctaTitle}</Heading>
+          <Text variant="lead" className="mt-4 text-muted-foreground">{t.ctaText}</Text>
         </div>
         <Link
           to="/briefing"
