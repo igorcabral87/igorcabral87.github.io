@@ -1,3 +1,4 @@
+import { FaBehance, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
@@ -234,6 +235,12 @@ function ExperienceSection() {
   );
 }
 
+const socialIcons: Record<string, typeof FaBehance> = { Behance: FaBehance, WhatsApp: FaWhatsapp, LinkedIn: FaLinkedinIn, Instagram: FaInstagram };
+function SocialIcon({ name }: { name: string }) {
+  const Icon = socialIcons[name];
+  return <Icon aria-hidden className="h-7 w-7" />;
+}
+
 function About() {
   const { data: s } = useSuspenseQuery(settingsQuery);
   const { lang, t } = useLanguage();
@@ -293,15 +300,15 @@ function About() {
           <div>
             <Heading level={2} uppercase>{t.letsTalk}</Heading>
           </div>
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="flex flex-wrap gap-3">
             {[
               ["Behance", s?.github],
               ["WhatsApp", s?.whatsapp && `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(pick(lang, s.whatsapp_message, s.whatsapp_message_pt))}`],
               ["LinkedIn", s?.linkedin],
               ["Instagram", s?.instagram],
             ].map(([label, url]) => url ? (
-              <a key={label} href={url} target="_blank" rel="noreferrer" className="flex h-16 items-center justify-center rounded-lg border border-border bg-surface font-display text-lg font-bold transition-colors hover:border-accent-yellow hover:text-accent-yellow focus-visible:outline-2 focus-visible:outline-accent-lime">
-                {label}
+              <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={String(label)} title={String(label)} className="flex h-16 w-16 items-center justify-center rounded-lg border border-border bg-surface transition-colors hover:border-accent-yellow hover:text-accent-yellow focus-visible:outline-2 focus-visible:outline-accent-lime">
+                <SocialIcon name={String(label)} />
               </a>
             ) : null)}
           </div>
