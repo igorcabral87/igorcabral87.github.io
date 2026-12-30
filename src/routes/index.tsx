@@ -15,7 +15,7 @@ import {
   Text,
   Textarea,
 } from "@/design-system/my-cozy-library-7c7fd7";
-import { Magnetic, WordSwap } from "@/components/site/effects";
+import { Magnetic } from "@/components/site/effects";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { projectsQuery, experiencesQuery, settingsQuery, type Project } from "@/lib/portfolio";
@@ -58,12 +58,6 @@ const stagger = {
   hidden: {},
   show: { transition: { staggerChildren: 0.12 } },
 };
-// The hero stays painted from the first frame (it only slides), so the page's main text
-// is not held back until the opening curtain finishes.
-const riseUp = {
-  hidden: { y: 32 },
-  show: { y: 0, transition: { duration: 0.7, ease } },
-};
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
   show: { opacity: 1, y: 0, transition: { duration: 0.7, ease } },
@@ -104,8 +98,8 @@ function HomeContent() {
 
       <SiteHeader showLogo={!intro} />
 
-      <motion.main initial="hidden" animate={intro ? "hidden" : "show"} variants={stagger}>
-        <Hero />
+      <motion.main initial="hidden" animate={intro ? "hidden" : "show"} variants={stagger} className="pt-32">
+        <h1 className="sr-only">Igor Cabral — {t.heroTitle}</h1>
         <Works />
         
         <ExperienceSection />
@@ -126,24 +120,6 @@ function HomeContent() {
         </div>
       </footer>
     </div>
-  );
-}
-
-function Hero() {
-  const { t } = useLanguage();
-  return (
-    <motion.section variants={stagger} className="mx-auto max-w-7xl px-6 pb-6 pt-32 md:pb-8 md:pt-36">
-      <motion.div variants={riseUp}>
-        <Heading level={1} uppercase className="max-w-5xl">
-          <span className="sr-only">{t.heroTitle}</span>
-          <WordSwap words={t.heroWords} />
-        </Heading>
-      </motion.div>
-      <motion.div variants={riseUp} className="mt-8 flex flex-wrap gap-3">
-        <Badge variant="lime">{t.badgeArtDirection}</Badge>
-        <Badge variant="magenta">{t.badgeBrandDesign}</Badge>
-      </motion.div>
-    </motion.section>
   );
 }
 
