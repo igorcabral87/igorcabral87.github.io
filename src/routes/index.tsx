@@ -1,3 +1,4 @@
+import { BriefingCta } from "@/components/site/BriefingCta";
 import { FaBehance, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
@@ -105,6 +106,7 @@ function HomeContent() {
 
       <motion.main initial="hidden" animate={intro ? "hidden" : "show"} variants={stagger}>
         <Hero />
+        <BriefingCta compact />
         <Works />
         
         <ExperienceSection />
@@ -294,6 +296,8 @@ function About() {
           </div>
         </div>
       </motion.section>
+
+      <motion.div variants={fadeUp}><BriefingCta /></motion.div>
 
       <motion.section variants={fadeUp} id="contato" className="scroll-mt-24">
         <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 md:grid-cols-[1fr_2fr] md:py-16">

@@ -27,7 +27,7 @@ const total = BRIEFING_QUESTIONS.length;
 
 function BriefingPage() {
   const { lang, t } = useLanguage();
-  const send = async ({ data }: { data: any }) => { if (!data.trap) await enviar("briefing", data); };
+  const send = async ({ data }: { data: any }) => { if (!data.trap) await enviar(data); };
   // -1 = welcome, 0..total-1 = questions, total = thank you
   const [step, setStep] = useState(-1);
   const [values, setValues] = useState<Record<string, BriefingValue>>({});
