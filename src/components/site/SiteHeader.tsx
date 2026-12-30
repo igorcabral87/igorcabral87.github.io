@@ -22,7 +22,7 @@ export function SiteHeader({ showLogo = true }: { showLogo?: boolean }) {
         <Link to="/" aria-label={t.homeAria} className="flex h-full items-center justify-center">
           {showLogo ? (
             <motion.div layoutId="brand-logo" transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }}>
-              <Logo className="h-auto w-full sm:h-30 sm:w-auto" />
+              <Logo className="h-auto w-full sm:h-20 sm:w-auto" />
             </motion.div>
           ) : (
             <div className="h-20 w-64" aria-hidden />
