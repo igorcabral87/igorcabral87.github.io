@@ -1,7 +1,7 @@
 import { BRIEFING_QUESTIONS, briefingAnswerText } from "@/lib/briefing";
 
-// Cole aqui a URL do seu Google Apps Script (termina em /exec)
-const URL_SCRIPT = "";
+// Endereço do Google Apps Script que grava o briefing na planilha e envia o e-mail
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbyRdQ2vbP1Y8zuuMS_xt85JAjuA5GpeNSokPmQQ_DoMpWXuIzYPl24d9CSI4G0ozawdwg/exec";
 
 export async function send(data: { lang: string; answers: Record<string, unknown> }) {
   if (!URL_SCRIPT) throw new Error("Formulário ainda não configurado");
