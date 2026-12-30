@@ -155,7 +155,7 @@ function Works() {
     const out: { p: Project; large: boolean }[] = [];
     let pending = 0;
     for (const p of projects) {
-      const large = p.is_featured && pending % 2 === 0;
+      const large = out.length === 0;
       out.push({ p, large });
       if (!large) pending++;
     }
@@ -164,7 +164,7 @@ function Works() {
 
   return (
     <motion.section variants={fadeUp} id="trabalhos" className="scroll-mt-24">
-      <div className="mx-auto max-w-7xl px-6 py-6 md:py-8">
+      <div className="mx-auto max-w-7xl px-6 py-10 md:py-16">
         <div className="mb-8">
           <Heading level={2} uppercase>{t.works}</Heading>
         </div>
@@ -186,7 +186,7 @@ function ExperienceSection() {
   const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
   return (
     <motion.section variants={fadeUp} id="experiencia" className="scroll-mt-24">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-6 md:grid-cols-[1fr_2fr] md:py-8">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-[1fr_2fr] md:py-16">
         <div>
           <Heading level={2} uppercase>{t.experience}</Heading>
         </div>
@@ -238,7 +238,7 @@ function ExperienceSection() {
 const socialIcons: Record<string, typeof FaBehance> = { Behance: FaBehance, WhatsApp: FaWhatsapp, LinkedIn: FaLinkedinIn, Instagram: FaInstagram };
 function SocialIcon({ name }: { name: string }) {
   const Icon = socialIcons[name];
-  return <Icon aria-hidden className="h-7 w-7" />;
+  return <Icon aria-hidden className="h-6 w-6" />;
 }
 
 function About() {
@@ -274,7 +274,7 @@ function About() {
   return (
     <>
       <motion.section variants={fadeUp} id="sobre" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 py-6 lg:grid-cols-[auto_1fr] md:py-8">
+        <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 py-10 lg:grid-cols-[auto_1fr] md:py-16">
           <div ref={photoRef} className="aspect-square w-full max-w-sm overflow-hidden rounded-lg border border-border bg-surface">
             {s?.avatar_url ? (
               <img src={s.avatar_url} alt={lang === "pt" ? "Retrato de Igor Cabral, designer gráfico e diretor de arte" : "Portrait of Igor Cabral, graphic designer and art director"} className="h-full w-full object-cover" />
@@ -296,7 +296,7 @@ function About() {
       </motion.section>
 
       <motion.section variants={fadeUp} id="contato" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-6 md:grid-cols-[1fr_2fr] md:py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 md:grid-cols-[1fr_2fr] md:py-16">
           <div>
             <Heading level={2} uppercase>{t.letsTalk}</Heading>
           </div>
@@ -307,7 +307,7 @@ function About() {
               ["LinkedIn", s?.linkedin],
               ["Instagram", s?.instagram],
             ].map(([label, url]) => url ? (
-              <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={String(label)} title={String(label)} className="flex h-16 w-16 items-center justify-center rounded-lg border border-border bg-surface transition-colors hover:border-accent-yellow hover:text-accent-yellow focus-visible:outline-2 focus-visible:outline-accent-lime">
+              <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={String(label)} title={String(label)} className="flex h-14 w-14 items-center justify-center rounded-pill border border-border bg-transparent text-paper transition-colors hover:bg-surface-raised hover:text-accent-yellow focus-visible:outline-2 focus-visible:outline-accent-lime">
                 <SocialIcon name={String(label)} />
               </a>
             ) : null)}

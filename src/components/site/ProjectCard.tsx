@@ -76,7 +76,6 @@ export function ProjectCard({ project, large, priority }: { project: Project; la
         <div className="mt-5 flex items-start justify-between gap-6">
           <div>
             <Heading level={3} uppercase>{project.title}</Heading>
-            <Text variant="muted" className="mt-2 max-w-xl">{pick(lang, project.summary, project.summary_pt)}</Text>
           </div>
         </div>
       </Link>
