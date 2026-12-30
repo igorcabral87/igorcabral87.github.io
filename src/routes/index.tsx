@@ -203,7 +203,7 @@ function ExperienceSection() {
                 >
                   <div>
                     <Heading level={3} className={isOpen ? "text-accent-yellow" : ""}>{pick(lang, e.role, e.role_pt)}</Heading>
-                    <Text variant="muted" className="mt-1">{e.company} · {pick(lang, e.location, e.location_pt)}</Text>
+                    <Text variant="muted" className="mt-1">{e.company}, {pick(lang, e.location, e.location_pt)}</Text>
                   </div>
                   <Text variant="caption">{pick(lang, e.period, e.period_pt)}</Text>
                 </button>
@@ -216,7 +216,13 @@ function ExperienceSection() {
                       transition={{ duration: 0.4, ease }}
                       className="overflow-hidden"
                     >
-                      <Text className="max-w-2xl whitespace-pre-line pb-6 text-muted-foreground">{pick(lang, e.description, e.description_pt)}</Text>
+                      <div className="max-w-2xl pb-6 text-muted-foreground">
+                        <Text><strong>{lang === "pt" ? "Principais responsabilidades:" : "Core Responsibilities:"}</strong></Text>
+                        <ul className="mt-2 list-disc space-y-1 pl-5">
+                          {pick(lang, e.description, e.description_pt).split("\n").map((line: string) => <li key={line}>{line}</li>)}
+                        </ul>
+                        <Text className="mt-4 text-muted-foreground"><strong>{lang === "pt" ? "Principais tecnologias e ferramentas:" : "Key Technologies and Tools:"}</strong> {pick(lang, e.tools, e.tools_pt)}</Text>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
