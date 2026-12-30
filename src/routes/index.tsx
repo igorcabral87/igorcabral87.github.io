@@ -1,3 +1,4 @@
+import { LogoWriting } from "@/components/site/LogoWriting";
 import { BriefingCta } from "@/components/site/BriefingCta";
 import { FaBehance, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa6";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -72,13 +73,18 @@ function Index() {
 function HomeContent() {
   const { t } = useLanguage();
   const [intro, setIntro] = useState(true);
+  // The logo is written only on the first visit of the session.
+  const [write] = useState(
+    () => !sessionStorage.getItem("ic-intro-seen") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [written, setWritten] = useState(false);
 
   useEffect(() => {
-    const seen = sessionStorage.getItem("ic-intro-seen");
     sessionStorage.setItem("ic-intro-seen", "1");
-    const t = setTimeout(() => setIntro(false), seen ? 100 : 500);
-    return () => clearTimeout(t);
-  }, []);
+    // Short pause on the finished logo; the longer wait is only a safety net.
+    const timer = setTimeout(() => setIntro(false), !write ? 150 : written ? 150 : 6000);
+    return () => clearTimeout(timer);
+  }, [write, written]);
 
   return (
     <div className="min-h-screen">
@@ -86,11 +92,12 @@ function HomeContent() {
         {intro && (
           <motion.div
             key="curtain"
+            onClick={() => setIntro(false)}
             className="fixed inset-0 z-40 flex items-center justify-center bg-ink"
-            exit={{ y: "-100%", transition: { duration: 1.1, delay: 0.1, ease: [0.65, 0, 0.35, 1] } }}
+            exit={{ opacity: 0, transition: { duration: 0.9, delay: 0.2, ease: "easeInOut" } }}
           >
-            <motion.div layoutId="brand-logo" transition={{ duration: 1.4, ease: [0.65, 0, 0.35, 1] }} className="w-[40vw]">
-              <Logo className="h-auto w-full" />
+            <motion.div layoutId="brand-logo" transition={{ duration: 1.2, ease: [0.76, 0, 0.24, 1] }} className="w-[75vw] md:w-[40vw]">
+              {write ? <LogoWriting onDone={() => setWritten(true)} /> : <Logo className="h-auto w-full" />}
             </motion.div>
           </motion.div>
         )}
