@@ -110,6 +110,7 @@ function HomeContent() {
       <footer>
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-4 sm:flex-row">
           <Logo className="h-30 w-auto" />
+          <SocialLinks />
           <div className="flex flex-col items-center gap-2 sm:items-end">
             <Link to="/services/art-direction" className="text-sm text-muted-foreground hover:text-paper">
               {t.artDirServices} ↗
@@ -218,6 +219,25 @@ function SocialIcon({ name }: { name: string }) {
   return <Icon aria-hidden className="h-6 w-6" />;
 }
 
+function SocialLinks() {
+  const { data: s } = useSuspenseQuery(settingsQuery);
+  const { lang } = useLanguage();
+  return (
+    <div className="flex flex-wrap justify-center gap-3">
+            {[
+              ["Behance", s?.github],
+              ["WhatsApp", s?.whatsapp && `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(pick(lang, s.whatsapp_message, s.whatsapp_message_pt))}`],
+              ["LinkedIn", s?.linkedin],
+              ["Instagram", s?.instagram],
+            ].map(([label, url]) => url ? (
+              <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={String(label)} title={String(label)} className="flex h-14 w-14 items-center justify-center rounded-pill border border-border bg-transparent text-paper transition-colors hover:bg-surface-raised hover:text-accent-yellow focus-visible:outline-2 focus-visible:outline-accent-lime">
+                <SocialIcon name={String(label)} />
+              </a>
+            ) : null)}
+    </div>
+  );
+}
+
 function About() {
   const { data: s } = useSuspenseQuery(settingsQuery);
   const { lang, t } = useLanguage();
@@ -273,26 +293,6 @@ function About() {
       </motion.section>
 
       <motion.div variants={fadeUp}><BriefingCta /></motion.div>
-
-      <motion.section variants={fadeUp} id="contato" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-10 md:grid-cols-[1fr_2fr] md:py-16">
-          <div>
-            <Heading level={2} uppercase>{t.letsTalk}</Heading>
-          </div>
-          <div className="flex flex-wrap gap-3">
-            {[
-              ["Behance", s?.github],
-              ["WhatsApp", s?.whatsapp && `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(pick(lang, s.whatsapp_message, s.whatsapp_message_pt))}`],
-              ["LinkedIn", s?.linkedin],
-              ["Instagram", s?.instagram],
-            ].map(([label, url]) => url ? (
-              <a key={label} href={url} target="_blank" rel="noreferrer" aria-label={String(label)} title={String(label)} className="flex h-14 w-14 items-center justify-center rounded-pill border border-border bg-transparent text-paper transition-colors hover:bg-surface-raised hover:text-accent-yellow focus-visible:outline-2 focus-visible:outline-accent-lime">
-                <SocialIcon name={String(label)} />
-              </a>
-            ) : null)}
-          </div>
-        </div>
-      </motion.section>
     </>
   );
 }
