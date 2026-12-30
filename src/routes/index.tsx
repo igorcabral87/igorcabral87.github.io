@@ -4,7 +4,7 @@ import { FaBehance, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Badge,
   Button,
@@ -253,11 +253,38 @@ function SocialLinks() {
 function About() {
   const { data: s } = useSuspenseQuery(settingsQuery);
   const { lang, t } = useLanguage();
+  const textRef = useRef<HTMLDivElement>(null);
+  const photoRef = useRef<HTMLDivElement>(null);
+
+  // Square photo with the same height as the text: find the smallest side where the text beside it still fits.
+  useEffect(() => {
+    const text = textRef.current, photo = photoRef.current, row = photo?.parentElement;
+    if (!text || !photo || !row) return;
+    const setSide = (v: string) => { photo.style.width = v; photo.style.height = v; };
+    let lastWidth = 0;
+    const fit = () => {
+      lastWidth = row.clientWidth;
+      if (!window.matchMedia("(min-width: 1024px)").matches) return setSide("");
+      let lo = 160, hi = Math.round(row.clientWidth * 0.55);
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        setSide(`${mid}px`);
+        if (text.offsetHeight > mid) lo = mid; else hi = mid;
+      }
+      setSide(`${hi}px`);
+    };
+    fit();
+    document.fonts.ready.then(fit);
+    const ro = new ResizeObserver(() => { if (row.clientWidth !== lastWidth) fit(); });
+    ro.observe(row);
+    return () => ro.disconnect();
+  }, [lang]);
+
   return (
     <>
       <motion.section variants={fadeUp} id="sobre" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 items-start pb-16 md:grid-cols-3 md:pb-24">
-          <div className="aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg border border-border bg-surface">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 items-start pb-16 lg:grid-cols-[auto_1fr] md:pb-24">
+          <div ref={photoRef} className="aspect-square w-full max-w-sm overflow-hidden rounded-lg border border-border bg-surface">
             {s?.avatar_url ? (
               <img src={s.avatar_url} alt={lang === "pt" ? "Retrato de Igor Cabral, designer gráfico e diretor de arte" : "Portrait of Igor Cabral, graphic designer and art director"} className="h-full w-full object-cover" />
             ) : (
@@ -266,10 +293,10 @@ function About() {
               </div>
             )}
           </div>
-          <div className="max-w-2xl md:col-span-2">
+          <div ref={textRef}>
             <Heading level={2} uppercase>{t.about}</Heading>
             {pick(lang, s?.bio ?? "", s?.bio_pt).split(/\n\n+/).map((para, i) => (
-              <Text key={i} variant={i === 0 ? "lead" : "body"} className="mt-6 text-muted-foreground">
+              <Text key={i} variant="lead" className="mt-6 text-muted-foreground">
                 {para}
               </Text>
             ))}
