@@ -6,7 +6,7 @@ import { useLanguage } from "@/lib/i18n";
 export function BriefingCta() {
   const { t } = useLanguage();
   return (
-    <div className="mx-auto max-w-7xl px-6 py-6 md:py-10">
+    <div className="mx-auto max-w-7xl px-6">
       <Card variant="surface" className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between p-8 md:p-14">
         <div>
           <Heading level={2} uppercase>{t.ctaTitle}</Heading>

@@ -17,7 +17,7 @@ export function SiteHeader({ showLogo = true }: { showLogo?: boolean }) {
   });
   return (
     <header className={`fixed inset-x-0 top-0 z-50 backdrop-blur transition-[translate,background-color] ${showLogo ? "bg-ink/80" : "bg-transparent"} duration-300 focus-within:translate-y-0 ${hidden ? "-translate-y-full" : ""}`}>
-      <div className="mx-auto grid h-32 max-w-7xl grid-cols-3 items-center px-6">
+      <div className="mx-auto grid h-24 max-w-7xl grid-cols-3 items-center px-6">
         <nav aria-label={t.blog} className={`transition-opacity duration-700 ${showLogo ? "" : "opacity-0"}`}><Link to="/blog" className="text-muted-foreground hover:text-paper focus-visible:outline-accent-lime">{t.blog}</Link></nav>
         <Link to="/" aria-label={t.homeAria} className="flex h-full items-center justify-center">
           {showLogo ? (
@@ -25,7 +25,7 @@ export function SiteHeader({ showLogo = true }: { showLogo?: boolean }) {
               <Logo className="h-auto w-full sm:h-30 sm:w-auto" />
             </motion.div>
           ) : (
-            <div className="h-30 w-96" aria-hidden />
+            <div className="h-20 w-64" aria-hidden />
           )}
         </Link>
         <div className={`flex justify-end transition-opacity duration-700 ${showLogo ? "" : "opacity-0"}`}>

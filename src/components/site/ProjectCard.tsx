@@ -77,9 +77,9 @@ export function ProjectCard({ project, large, priority }: { project: Project; la
             )}
           </AnimatePresence>
         </div>
-        <div className="mt-5 flex items-start justify-between gap-6">
+        <div className="mt-4 flex items-start justify-between gap-6">
           <div>
-            <Heading level={3} uppercase>{project.title}</Heading>
+            <Heading level={4} uppercase>{project.title}</Heading>
           </div>
         </div>
       </Link>

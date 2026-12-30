@@ -4,7 +4,7 @@ import { FaBehance, FaInstagram, FaLinkedinIn, FaWhatsapp } from "react-icons/fa
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Badge,
   Button,
@@ -105,7 +105,7 @@ function HomeContent() {
 
       <SiteHeader showLogo={!intro} />
 
-      <motion.main initial="hidden" animate={intro ? "hidden" : "show"} variants={stagger} className="pt-32">
+      <motion.main initial="hidden" animate={intro ? "hidden" : "show"} variants={stagger} className="pt-24">
         <h1 className="sr-only">Igor Cabral — {t.heroTitle}</h1>
         <Works />
         
@@ -114,9 +114,9 @@ function HomeContent() {
         <About />
       </motion.main>
 
-      <footer>
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-4 sm:flex-row">
-          <Logo className="h-30 w-auto" />
+      <footer className="border-t border-border">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-8 sm:flex-row">
+          <Logo className="h-24 w-auto" />
           <SocialLinks />
           <div className="flex flex-col items-center gap-2 sm:items-end">
             <Link to="/services/art-direction" className="text-sm text-muted-foreground hover:text-paper">
@@ -149,11 +149,11 @@ function Works() {
 
   return (
     <motion.section variants={fadeUp} id="trabalhos" className="scroll-mt-24">
-      <div className="mx-auto max-w-7xl px-6 py-10 md:py-16">
+      <div className="mx-auto max-w-7xl px-6 pb-16 pt-6 md:pb-24 md:pt-8">
         <div className="mb-8">
           <Heading level={2} uppercase>{t.works}</Heading>
         </div>
-        <motion.div layout className="grid gap-x-8 gap-y-10 md:grid-cols-2">
+        <motion.div layout className="grid gap-x-8 gap-y-12 md:grid-cols-2">
           <AnimatePresence mode="popLayout">
             {layout.map(({ p, large }, index) => (
               <ProjectCard key={p.id} project={p} large={large} priority={index === 0} />
@@ -171,11 +171,11 @@ function ExperienceSection() {
   const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
   return (
     <motion.section variants={fadeUp} id="experiencia" className="scroll-mt-24">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 md:grid-cols-[1fr_2fr] md:py-16">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 pb-16 md:grid-cols-3 md:pb-24">
         <div>
           <Heading level={2} uppercase>{t.experience}</Heading>
         </div>
-        <ul className="border-t border-border">
+        <ul className="border-t border-border md:col-span-2">
           {items.map((e) => {
             const isOpen = open === e.id;
             return (
@@ -187,7 +187,7 @@ function ExperienceSection() {
                   className="group grid w-full grid-cols-1 items-center gap-1 py-6 text-left sm:grid-cols-[1fr_auto] sm:gap-6 focus-visible:outline-2 focus-visible:outline-accent-lime"
                 >
                   <div>
-                    <Heading level={3} className={isOpen ? "text-accent-yellow" : ""}>{pick(lang, e.role, e.role_pt)}</Heading>
+                    <Heading level={4} className={isOpen ? "text-accent-yellow" : ""}>{pick(lang, e.role, e.role_pt)}</Heading>
                     <Text variant="muted" className="mt-1">{e.company}, {pick(lang, e.location, e.location_pt)}</Text>
                   </div>
                   <Text variant="muted">{pick(lang, e.period, e.period_pt)}</Text>
@@ -250,38 +250,11 @@ function SocialLinks() {
 function About() {
   const { data: s } = useSuspenseQuery(settingsQuery);
   const { lang, t } = useLanguage();
-  const textRef = useRef<HTMLDivElement>(null);
-  const photoRef = useRef<HTMLDivElement>(null);
-
-  // Square photo with the same height as the text: find the smallest side where the text beside it still fits.
-  useEffect(() => {
-    const text = textRef.current, photo = photoRef.current, row = photo?.parentElement;
-    if (!text || !photo || !row) return;
-    const setSide = (v: string) => { photo.style.width = v; photo.style.height = v; };
-    let lastWidth = 0;
-    const fit = () => {
-      lastWidth = row.clientWidth;
-      if (!window.matchMedia("(min-width: 1024px)").matches) return setSide("");
-      let lo = 160, hi = Math.round(row.clientWidth * 0.55);
-      while (hi - lo > 1) {
-        const mid = (lo + hi) >> 1;
-        setSide(`${mid}px`);
-        if (text.offsetHeight > mid) lo = mid; else hi = mid;
-      }
-      setSide(`${hi}px`);
-    };
-    fit();
-    document.fonts.ready.then(fit);
-    const ro = new ResizeObserver(() => { if (row.clientWidth !== lastWidth) fit(); });
-    ro.observe(row);
-    return () => ro.disconnect();
-  }, [lang]);
-
   return (
     <>
       <motion.section variants={fadeUp} id="sobre" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 py-10 lg:grid-cols-[auto_1fr] md:py-16">
-          <div ref={photoRef} className="aspect-square w-full max-w-sm overflow-hidden rounded-lg border border-border bg-surface">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 items-start pb-16 md:grid-cols-3 md:pb-24">
+          <div className="aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg border border-border bg-surface">
             {s?.avatar_url ? (
               <img src={s.avatar_url} alt={lang === "pt" ? "Retrato de Igor Cabral, designer gráfico e diretor de arte" : "Portrait of Igor Cabral, graphic designer and art director"} className="h-full w-full object-cover" />
             ) : (
@@ -290,7 +263,7 @@ function About() {
               </div>
             )}
           </div>
-          <div ref={textRef}>
+          <div className="max-w-2xl md:col-span-2">
             <Heading level={2} uppercase>{t.about}</Heading>
             {pick(lang, s?.bio ?? "", s?.bio_pt).split(/\n\n+/).map((para, i) => (
               <Text key={i} variant={i === 0 ? "lead" : "body"} className="mt-6 text-muted-foreground">
