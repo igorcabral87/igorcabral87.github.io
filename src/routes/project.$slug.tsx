@@ -104,9 +104,6 @@ function ProjectContent() {
             {t.allProjects}
           </Link>
           <div className="mt-8 flex flex-wrap gap-2">
-            {!isHiddenCategory(p.category) && (
-              <Badge variant="yellow">{categoryLabel(lang, p.category)}</Badge>
-            )}
             {p.year && <Badge variant="neutral">{p.year}</Badge>}
           </div>
           <Heading level={1} uppercase className="mt-6">{p.title}</Heading>

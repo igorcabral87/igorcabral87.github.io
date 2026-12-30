@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Badge, Heading, Text } from "@/design-system/my-cozy-library-7c7fd7";
-import { categoryLabel, pick, useLanguage } from "@/lib/i18n";
-import { isHiddenCategory, type Project } from "@/lib/portfolio";
+import { pick, useLanguage } from "@/lib/i18n";
+import { type Project } from "@/lib/portfolio";
 import { projectMediaAlt } from "@/lib/portfolio-alt";
 import { coverSrcSet } from "@/lib/cover-variants";
 
@@ -72,21 +72,12 @@ export function ProjectCard({ project, large, priority }: { project: Project; la
               </motion.div>
             )}
           </AnimatePresence>
-          <div className="absolute left-4 top-4 flex gap-2">
-            <Badge variant="neutral">{project.year}</Badge>
-            {!isHiddenCategory(project.category) && (
-              <Badge variant={large ? "yellow" : "lime"}>{categoryLabel(lang, project.category)}</Badge>
-            )}
-          </div>
         </div>
         <div className="mt-5 flex items-start justify-between gap-6">
           <div>
             <Heading level={3} uppercase>{project.title}</Heading>
             <Text variant="muted" className="mt-2 max-w-xl">{pick(lang, project.summary, project.summary_pt)}</Text>
           </div>
-          <span className="font-display text-2xl text-muted-foreground transition-all group-hover:translate-x-1 group-hover:text-accent-yellow">
-            →
-          </span>
         </div>
       </Link>
     </motion.div>
