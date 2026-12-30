@@ -1,7 +1,7 @@
 export const SITE_URL = "https://igorcabral.com";
 
-export function portfolioStructuredData(settings: { linkedin?: string | null; github?: string | null } | null | undefined) {
-  const sameAs = [settings?.linkedin, settings?.github].flatMap((value) => {
+export function portfolioStructuredData(settings: { linkedin?: string | null; github?: string | null; instagram?: string | null } | null | undefined) {
+  const sameAs = [settings?.linkedin, settings?.github, settings?.instagram].flatMap((value) => {
     if (!value) return [];
     try {
       const url = new URL(value);

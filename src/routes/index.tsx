@@ -17,7 +17,6 @@ import { Magnetic, WordSwap } from "@/components/site/effects";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProjectCard } from "@/components/site/ProjectCard";
 import { projectsQuery, experiencesQuery, settingsQuery, type Project } from "@/lib/portfolio";
-import { send } from "@/lib/send";
 import { pick, useLanguage } from "@/lib/i18n";
 import { portfolioStructuredData, serializeStructuredData } from "@/lib/seo";
 
@@ -238,8 +237,6 @@ function ExperienceSection() {
 function About() {
   const { data: s } = useSuspenseQuery(settingsQuery);
   const { lang, t } = useLanguage();
-  const email = s?.email ?? "";
-  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const textRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
 
@@ -267,26 +264,6 @@ function About() {
     return () => ro.disconnect();
   }, [lang]);
 
-const socials = [
-    ["LinkedIn", s?.linkedin],
-    ["Behance", s?.github],
-  ].filter(([, url]) => url) as [string, string][];
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
-    const payload = {
-      name: String(fd.get("name") ?? "").trim().slice(0, 120),
-      email: String(fd.get("email") ?? "").trim().slice(0, 255),
-      message: String(fd.get("message") ?? "").trim().slice(0, 4000),
-    };
-    if (!payload.name || !payload.email.includes("@") || !payload.message) return setStatus("error");
-    setStatus("sending");
-    try { await send("contato", payload); } catch { return setStatus("error"); }
-    setStatus("sent");
-    (e.target as HTMLFormElement).reset();
-  }
-
   return (
     <>
       <motion.section variants={fadeUp} id="sobre" className="scroll-mt-24">
@@ -307,59 +284,27 @@ const socials = [
                 {para}
               </Text>
             ))}
-            {socials.length > 0 && (
-            <div className="mt-8 flex flex-wrap gap-3">
-              {socials.map(([label, url]) => (
-                <a key={label} href={url} target="_blank" rel="noreferrer">
-                  <Magnetic><Button variant="outline" size="sm" tabIndex={-1}>{label} ↗</Button></Magnetic>
-                </a>
-              ))}
-            </div>
-            )}
           </div>
         </div>
       </motion.section>
 
       <motion.section variants={fadeUp} id="contato" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-6 md:grid-cols-2 md:py-8">
+        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-6 md:grid-cols-[1fr_2fr] md:py-8">
           <div>
             <Heading level={2} uppercase>{t.letsTalk}</Heading>
-            <div className="mt-8 flex flex-col items-start gap-4">
-              <Text variant="lead">{email}</Text>
-              {s?.whatsapp && (
-                <a
-                  href={`https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(pick(lang, s.whatsapp_message, s.whatsapp_message_pt))}`}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Magnetic><Button variant="outline" size="sm" tabIndex={-1}>WhatsApp ↗</Button></Magnetic>
-                </a>
-              )}
-            </div>
           </div>
-          <Card variant="surface">
-            <form onSubmit={onSubmit} className="flex flex-col gap-5">
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="name">{t.name}</Label>
-                <Input id="name" name="name" required maxLength={120} placeholder={t.namePh} />
-              </div>
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="email">{t.email}</Label>
-                <Input id="email" name="email" type="email" required maxLength={255} placeholder={t.emailPh} />
-              </div>
-              <div className="flex flex-col gap-2">
-                <Label htmlFor="message">{t.message}</Label>
-                <Textarea id="message" name="message" required maxLength={4000} rows={5} placeholder={t.messagePh} />
-              </div>
-              <Magnetic strength={0.2}>
-                <Button type="submit" size="lg" disabled={status === "sending"}>
-                  {status === "sending" ? t.sending : t.send}
-                </Button>
-              </Magnetic>
-              {status === "sent" && <Text className="text-success">{t.sent}</Text>}
-              {status === "error" && <Text className="text-destructive">{t.formError}</Text>}
-            </form>
-          </Card>
+          <div className="flex flex-wrap content-start gap-3">
+            {[
+              ["Behance", s?.github],
+              ["WhatsApp", s?.whatsapp && `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(pick(lang, s.whatsapp_message, s.whatsapp_message_pt))}`],
+              ["LinkedIn", s?.linkedin],
+              ["Instagram", s?.instagram],
+            ].map(([label, url]) => url ? (
+              <a key={label} href={url} target="_blank" rel="noreferrer">
+                <Magnetic><Button variant="outline" size="lg" tabIndex={-1}>{label}</Button></Magnetic>
+              </a>
+            ) : null)}
+          </div>
         </div>
       </motion.section>
     </>

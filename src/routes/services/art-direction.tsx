@@ -48,7 +48,6 @@ function ArtDirectionServices() {
 
 function ArtDirectionContent() {
   const { data: s } = useSuspenseQuery(settingsQuery);
-  const email = s?.email ?? "";
   const { t } = useLanguage();
 
   return (
@@ -106,7 +105,6 @@ function ArtDirectionContent() {
                 <Button size="lg" tabIndex={-1}>{t.sBrief}</Button>
               </Link>
             </div>
-            {email && <Text variant="lead" className="mt-6">{email}</Text>}
           </div>
           <Card variant="surface">
             <Text variant="muted">
