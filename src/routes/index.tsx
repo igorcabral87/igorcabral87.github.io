@@ -241,28 +241,33 @@ function About() {
   const email = s?.email ?? "";
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const textRef = useRef<HTMLDivElement>(null);
-  const [isWide, setIsWide] = useState(false);
-  const [photoH, setPhotoH] = useState(0);
+  const photoRef = useRef<HTMLDivElement>(null);
 
+  // Square photo with the same height as the text: find the smallest side where the text beside it still fits.
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const onMq = () => setIsWide(mq.matches);
-    onMq();
-    mq.addEventListener("change", onMq);
-    return () => mq.removeEventListener("change", onMq);
-  }, []);
-
-  useEffect(() => {
-    const el = textRef.current;
-    if (!el) return;
-    const onResize = () => setPhotoH(el.offsetHeight);
-    onResize();
-    const ro = new ResizeObserver(onResize);
-    ro.observe(el);
+    const text = textRef.current, photo = photoRef.current, row = photo?.parentElement;
+    if (!text || !photo || !row) return;
+    const setSide = (v: string) => { photo.style.width = v; photo.style.height = v; };
+    let lastWidth = 0;
+    const fit = () => {
+      lastWidth = row.clientWidth;
+      if (!window.matchMedia("(min-width: 1024px)").matches) return setSide("");
+      let lo = 160, hi = Math.round(row.clientWidth * 0.55);
+      while (hi - lo > 1) {
+        const mid = (lo + hi) >> 1;
+        setSide(`${mid}px`);
+        if (text.offsetHeight > mid) lo = mid; else hi = mid;
+      }
+      setSide(`${hi}px`);
+    };
+    fit();
+    document.fonts.ready.then(fit);
+    const ro = new ResizeObserver(() => { if (row.clientWidth !== lastWidth) fit(); });
+    ro.observe(row);
     return () => ro.disconnect();
-  }, []);
+  }, [lang]);
 
-  const socials = [
+const socials = [
     ["LinkedIn", s?.linkedin],
     ["Behance", s?.github],
   ].filter(([, url]) => url) as [string, string][];
@@ -285,11 +290,8 @@ function About() {
   return (
     <>
       <motion.section variants={fadeUp} id="sobre" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 py-6 md:grid-cols-[auto_3fr] md:py-8">
-          <div
-            className="aspect-square w-full overflow-hidden rounded-lg border border-border bg-surface"
-            style={isWide && photoH > 0 ? { width: photoH, height: photoH } : undefined}
-          >
+        <div className="mx-auto grid max-w-7xl items-start gap-8 px-6 py-6 lg:grid-cols-[auto_1fr] md:py-8">
+          <div ref={photoRef} className="aspect-square w-full max-w-sm overflow-hidden rounded-lg border border-border bg-surface">
             {s?.avatar_url ? (
               <img src={s.avatar_url} alt={lang === "pt" ? "Retrato de Igor Cabral, designer gráfico e diretor de arte" : "Portrait of Igor Cabral, graphic designer and art director"} className="h-full w-full object-cover" />
             ) : (
@@ -305,6 +307,7 @@ function About() {
                 {para}
               </Text>
             ))}
+            {socials.length > 0 && (
             <div className="mt-8 flex flex-wrap gap-3">
               {socials.map(([label, url]) => (
                 <a key={label} href={url} target="_blank" rel="noreferrer">
@@ -312,6 +315,7 @@ function About() {
                 </a>
               ))}
             </div>
+            )}
           </div>
         </div>
       </motion.section>
