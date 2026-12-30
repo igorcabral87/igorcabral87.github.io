@@ -16,7 +16,7 @@ import {
 import { Magnetic, WordSwap } from "@/components/site/effects";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { ProjectCard } from "@/components/site/ProjectCard";
-import { projectsQuery, settingsQuery, type Project } from "@/lib/portfolio";
+import { projectsQuery, experiencesQuery, settingsQuery, type Project } from "@/lib/portfolio";
 import { send } from "@/lib/send";
 import { pick, useLanguage } from "@/lib/i18n";
 import { portfolioStructuredData, serializeStructuredData } from "@/lib/seo";
@@ -107,6 +107,8 @@ function HomeContent() {
         <Hero />
         <Works />
         
+        <ExperienceSection />
+        
         <About />
       </motion.main>
 
@@ -173,6 +175,55 @@ function Works() {
             ))}
           </AnimatePresence>
         </motion.div>
+      </div>
+    </motion.section>
+  );
+}
+
+function ExperienceSection() {
+  const { data: items } = useSuspenseQuery(experiencesQuery);
+  const { lang, t } = useLanguage();
+  const [open, setOpen] = useState<string | null>(items[0]?.id ?? null);
+  return (
+    <motion.section variants={fadeUp} id="experiencia" className="scroll-mt-24">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-6 md:grid-cols-[1fr_2fr] md:py-8">
+        <div>
+          <Heading level={2} uppercase>{t.experience}</Heading>
+        </div>
+        <ul className="border-t border-border">
+          {items.map((e) => {
+            const isOpen = open === e.id;
+            return (
+              <li key={e.id} className="border-b border-border">
+                <button
+                  onClick={() => setOpen(isOpen && !window.matchMedia("(hover: hover)").matches ? null : e.id)}
+                  onPointerEnter={(ev) => { if (ev.pointerType === "mouse") setOpen(e.id); }}
+                  aria-expanded={isOpen}
+                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-4 py-6 text-left focus-visible:outline-2 focus-visible:outline-accent-lime"
+                >
+                  <div>
+                    <Heading level={3} className={isOpen ? "text-accent-yellow" : ""}>{pick(lang, e.role, e.role_pt)}</Heading>
+                    <Text variant="muted" className="mt-1">{e.company} · {pick(lang, e.location, e.location_pt)}</Text>
+                  </div>
+                  <Text variant="caption">{pick(lang, e.period, e.period_pt)}</Text>
+                </button>
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.4, ease }}
+                      className="overflow-hidden"
+                    >
+                      <Text className="max-w-2xl whitespace-pre-line pb-6 text-muted-foreground">{pick(lang, e.description, e.description_pt)}</Text>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </li>
+            );
+          })}
+        </ul>
       </div>
     </motion.section>
   );

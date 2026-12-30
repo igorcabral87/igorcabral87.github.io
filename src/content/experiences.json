@@ -1,1 +1,74 @@
-[]
+[
+ {
+  "id": "koreinside",
+  "company": "KoreInside",
+  "role": "Senior Art Director",
+  "role_pt": "Diretor de Arte Sênior",
+  "location": "New York, USA · Remote",
+  "location_pt": "Nova York, EUA · Remoto",
+  "period": "Mar 2026 – Present",
+  "period_pt": "Mar 2026 – Atual",
+  "description": "• Led a full company rebranding by defining brand strategy, visual identity system, logo design and brand guidelines.\n• Managed design operations and creative production across digital, social media and web channels.\n• Directed brand communication strategy by aligning visual and messaging standards across all touchpoints.\n• Designed, developed and maintained the company website using WordPress, implementing UX improvements and content updates.",
+  "description_pt": "• Liderei o rebranding completo da empresa, definindo estratégia de marca, sistema de identidade visual, logotipo e manual de marca.\n• Gerenciei as operações de design e a produção criativa nos canais digitais, redes sociais e web.\n• Dirigi a estratégia de comunicação da marca, alinhando padrões visuais e de mensagem em todos os pontos de contato.\n• Criei, desenvolvi e mantive o site da empresa em WordPress, com melhorias de UX e atualizações de conteúdo."
+ },
+ {
+  "id": "wellverse",
+  "company": "Wellverse",
+  "role": "Freelance Graphic Designer",
+  "role_pt": "Designer Gráfico Freelancer",
+  "location": "London, UK · Remote",
+  "location_pt": "Londres, Reino Unido · Remoto",
+  "period": "Feb 2025 – Mar 2026",
+  "period_pt": "Fev 2025 – Mar 2026",
+  "description": "• Designed social media campaigns, brand assets and presentations for digital marketing initiatives targeting global audiences.\n• Developed visual identities and layouts aligned with international brand guidelines.\n• Delivered high-quality creative assets under tight deadlines with remote cross-functional teams.",
+  "description_pt": "• Criei campanhas para redes sociais, materiais de marca e apresentações para ações de marketing digital voltadas a públicos globais.\n• Desenvolvi identidades visuais e layouts alinhados a manuais de marca internacionais.\n• Entreguei peças criativas de alta qualidade em prazos curtos, com equipes multidisciplinares remotas."
+ },
+ {
+  "id": "freelance",
+  "company": "Independent Contractor",
+  "role": "Senior Freelance Graphic Designer & Art Director",
+  "role_pt": "Designer Gráfico e Diretor de Arte Sênior Freelancer",
+  "location": "BR, AR, USA and UK · Remote",
+  "location_pt": "BR, AR, EUA e Reino Unido · Remoto",
+  "period": "Nov 2023 – Feb 2025",
+  "period_pt": "Nov 2023 – Fev 2025",
+  "description": "• Designed logos, visual identity systems and brand guidelines for clients across 4 countries.\n• Created UI/UX layouts, wireframes and interactive prototypes in Figma for websites and landing pages.\n• Produced short-form video content and Instagram Reels for brand storytelling and social campaigns.\n• Managed independent creative projects across branding, UI/UX and social media content.",
+  "description_pt": "• Criei logotipos, sistemas de identidade visual e manuais de marca para clientes de 4 países.\n• Desenhei layouts de UI/UX, wireframes e protótipos interativos no Figma para sites e landing pages.\n• Produzi vídeos curtos e Reels para narrativas de marca e campanhas em redes sociais.\n• Gerenciei projetos criativos próprios de branding, UI/UX e conteúdo para redes sociais."
+ },
+ {
+  "id": "soudigi",
+  "company": "SouDigi Digital Agency",
+  "role": "Art Director",
+  "role_pt": "Diretor de Arte",
+  "location": "São Paulo, Brazil",
+  "location_pt": "São Paulo, Brasil",
+  "period": "Aug 2022 – Nov 2023",
+  "period_pt": "Ago 2022 – Nov 2023",
+  "description": "• Led creative direction for multiple client brands, developing key visuals, campaign concepts and design systems.\n• Produced online and offline marketing materials, enforcing brand consistency and quality control.\n• Managed end-to-end creative production from brief and concept through final delivery.",
+  "description_pt": "• Liderei a direção criativa de várias marcas, desenvolvendo key visuals, conceitos de campanha e design systems.\n• Produzi materiais de marketing online e offline, garantindo consistência de marca e controle de qualidade.\n• Gerenciei a produção criativa de ponta a ponta, do briefing e conceito à entrega final."
+ },
+ {
+  "id": "faster",
+  "company": "Faster Agency",
+  "role": "Art Director",
+  "role_pt": "Diretor de Arte",
+  "location": "São Paulo, Brazil",
+  "location_pt": "São Paulo, Brasil",
+  "period": "Jul 2021 – Aug 2022",
+  "period_pt": "Jul 2021 – Ago 2022",
+  "description": "• Created campaign concepts, key visuals and graphic content for 9 top-tier brands, including Ambev, Warner Media, Nubank, iFood, L’Oréal, Gympass, Hotmart, Globo and Centauro.\n• Collaborated with copywriters, strategists and account teams to deliver visual assets across digital, social and OOH.\n• Developed visual solutions for large-brand campaigns, connecting creative direction, graphic execution and channel requirements.",
+  "description_pt": "• Criei conceitos de campanha, key visuals e conteúdo gráfico para 9 grandes marcas, incluindo Ambev, Warner Media, Nubank, iFood, L’Oréal, Gympass, Hotmart, Globo e Centauro.\n• Trabalhei com redatores, estrategistas e atendimento para entregar peças para digital, redes sociais e OOH.\n• Desenvolvi soluções visuais para campanhas de grandes marcas, unindo direção criativa, execução gráfica e exigências de cada canal."
+ },
+ {
+  "id": "athenas",
+  "company": "Grupo Athenas Educacional",
+  "role": "Art Director",
+  "role_pt": "Diretor de Arte",
+  "location": "Porto Velho, Brazil",
+  "location_pt": "Porto Velho, Brasil",
+  "period": "Jul 2018 – Feb 2020",
+  "period_pt": "Jul 2018 – Fev 2020",
+  "description": "• Designed and managed the production of advertising materials, brochures and digital assets for higher education institutions.\n• Led creative direction for print and digital media, aligning outputs with corporate identity and brand standards.\n• Produced educational-sector materials combining advertising design, institutional communication and digital assets.",
+  "description_pt": "• Criei e gerenciei a produção de materiais publicitários, folhetos e peças digitais para instituições de ensino superior.\n• Liderei a direção criativa de mídias impressas e digitais, alinhadas à identidade corporativa e aos padrões da marca.\n• Produzi materiais para o setor educacional, unindo design publicitário, comunicação institucional e peças digitais."
+ }
+]
