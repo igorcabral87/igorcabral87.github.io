@@ -33,8 +33,8 @@
  {
   "id": "tatiana",
   "slug": "tatiana",
-  "title": "Tatiana",
-  "title_pt": "Tatiana",
+  "title": "Tatiana Queiroz",
+  "title_pt": "Tatiana Queiroz",
   "category": "Branding",
   "category_pt": "Branding",
   "client": "",
@@ -92,10 +92,10 @@
   "title_pt": "Market Square",
   "category": "Branding",
   "category_pt": "Branding",
-  "client": "",
+  "client": "Market Square",
   "year": "",
-  "summary": "",
-  "summary_pt": "",
+  "summary": "Market Square is an Australian brand dedicated to connecting consumers with fresh, healthy, and accessible food. While the core logotype already existed, the brand needed a comprehensive visual system to thrive in a competitive market.",
+  "summary_pt": "Market Square é uma marca australiana dedicada a conectar consumidores a alimentos frescos, saudáveis e acessíveis. O logotipo principal já existia, mas a marca precisava de um sistema visual completo para prosperar em um mercado competitivo.",
   "description": "",
   "description_pt": "",
   "role": "",
@@ -108,7 +108,9 @@
    "/projects/market-square/04.png"
   ],
   "published": true,
-  "order_index": 3
+  "order_index": 3,
+  "content": "My role was to expand this identity into a robust Brand Guideline, establishing a consistent visual language that conveys naturalness and quality. This process involved defining a vibrant color palette inspired by Australian produce, featuring tones like Vibrant Red, Pumpkin Orange, and Salad Green, to communicate energy and appetite.\n\nTo give the brand a unique personality beyond the logo, I developed a custom Iconography and Pattern system. These linear illustrations, inspired by organic shapes and ingredients, add texture and warmth to the identity without overpowering the content. Additionally, I designed a secondary (stacked) version of the logo to ensure versatility and legibility in vertical formats where the primary horizontal logo would lose impact. This ensured that the brand remains recognizable across all applications, from packaging to digital avatars.\n\nFinally, I translated these elements into a strategic Social Media Model. I created a series of templates that merge the new color system, the custom patterns, and the modern Poppins typography to ensure a cohesive digital presence. The result is a flexible and engaging visual strategy that highlights the freshness of the products while maintaining a clean, professional aesthetic, positioning Market Square as a trusted choice for everyday healthy eating.",
+  "content_pt": "Meu papel foi expandir essa identidade em um manual de marca robusto, estabelecendo uma linguagem visual consistente que transmite naturalidade e qualidade. O processo envolveu definir uma paleta de cores vibrante inspirada nos produtos australianos, com tons como Vibrant Red, Pumpkin Orange e Salad Green, para comunicar energia e apetite.\n\nPara dar à marca uma personalidade única além do logotipo, desenvolvi um sistema próprio de iconografia e padronagem. Essas ilustrações lineares, inspiradas em formas orgânicas e ingredientes, acrescentam textura e acolhimento à identidade sem competir com o conteúdo. Também criei uma versão secundária (empilhada) do logotipo, para garantir versatilidade e legibilidade em formatos verticais, onde a versão horizontal principal perderia impacto. Assim, a marca continua reconhecível em todas as aplicações, das embalagens aos avatares digitais.\n\nPor fim, traduzi esses elementos em um modelo estratégico para redes sociais. Criei uma série de templates que unem o novo sistema de cores, as padronagens exclusivas e a tipografia moderna Poppins, garantindo uma presença digital coesa. O resultado é uma estratégia visual flexível e envolvente, que destaca o frescor dos produtos e mantém uma estética limpa e profissional, posicionando a Market Square como uma escolha confiável para a alimentação saudável do dia a dia."
  },
  {
   "id": "startech",
