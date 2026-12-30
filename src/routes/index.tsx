@@ -70,21 +70,24 @@ function Index() {
   return <HomeContent />;
 }
 
+// Lives in memory only, so a reload resets it.
+let introPlayed = false;
+
 function HomeContent() {
   const { t } = useLanguage();
   const [intro, setIntro] = useState(true);
-  // The logo is written only on the first visit of the session.
+  // The logo is written on every page load, not when coming back from another page of the site.
   const [write] = useState(
-    () => !sessionStorage.getItem("ic-intro-seen") && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    () => !introPlayed && !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [written, setWritten] = useState(false);
 
   useEffect(() => {
-    sessionStorage.setItem("ic-intro-seen", "1");
+    if (!intro) introPlayed = true;
     // Short pause on the finished logo; the longer wait is only a safety net.
     const timer = setTimeout(() => setIntro(false), !write ? 150 : written ? 150 : 6000);
     return () => clearTimeout(timer);
-  }, [write, written]);
+  }, [intro, write, written]);
 
   return (
     <div className="min-h-screen">
