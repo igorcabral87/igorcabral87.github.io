@@ -1,0 +1,44 @@
+/*
+ * Igor Cabral Design System — theme tokens
+ * Dark-first: near-black canvas, paper-white type, neon accent chips.
+ * Consumers import this one file to receive the full theme.
+ */
+
+@theme {
+  /* Surfaces */
+  --color-ink: #0a0a0a;
+  --color-surface: #161616;
+  --color-surface-raised: #1f1f1f;
+  --color-border: #2a2a2a;
+
+  /* Type */
+  --color-paper: #fafafa;
+  --color-muted-foreground: #a3a3a3;
+
+  /* Neon accents (from the portfolio's chips) */
+  --color-accent-yellow: #fcc200;
+  --color-accent-lime: #b5e000;
+  --color-accent-magenta: #ec008c;
+
+  /* Accent foregrounds (dark text on neon fills) */
+  --color-on-accent: #0a0a0a;
+
+  /* Feedback */
+  --color-destructive: #ff4d4d;
+  --color-success: #b5e000;
+
+  /* Typography */
+  --font-display: "Archivo", "Helvetica Neue", Helvetica, sans-serif;
+  --font-body: "Archivo", "Helvetica Neue", Helvetica, sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  /* Radius — chips are pills, cards are soft */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+
+  /* Shadows — subtle on dark */
+  --shadow-card: 0 2px 12px rgb(0 0 0 / 0.4);
+  --shadow-pop: 0 8px 32px rgb(0 0 0 / 0.55);
+}

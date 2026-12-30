@@ -1,0 +1,7 @@
+@import "tailwindcss" source(none);
+@import "./design-system/my-cozy-library-7c7fd7/styles.css";
+@source "../src";
+
+html {
+  scroll-behavior: smooth;
+}

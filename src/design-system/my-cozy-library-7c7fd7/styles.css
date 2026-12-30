@@ -1,0 +1,7 @@
+@import "./styles/theme.css";
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  font-family: var(--font-body);
+}

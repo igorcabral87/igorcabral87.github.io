@@ -1,0 +1,14 @@
+import { queryOptions } from "@tanstack/react-query";
+import projects from "@/content/projects.json";
+import settings from "@/content/settings.json";
+import experiences from "@/content/experiences.json";
+export type Project = (typeof projects)[number];
+export type Experience = any;
+export type Settings = typeof settings;
+const q = <T,>(key: string[], value: T) => queryOptions({ queryKey: key, queryFn: async () => value, initialData: value, staleTime: Infinity });
+export const projectsQuery = q(["projects"], projects);
+export const settingsQuery = q(["settings"], settings);
+export const experiencesQuery = q(["experiences"], experiences as Experience[]);
+export const projectQuery = (slug: string) => q<Project | null>(["project", slug], projects.find((p) => p.slug === slug) ?? null);
+export const HIDDEN_CATEGORIES = ["product design", "design systems"];
+export const isHiddenCategory = (c: string) => HIDDEN_CATEGORIES.includes(c.toLowerCase());
