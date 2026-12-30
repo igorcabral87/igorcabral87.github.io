@@ -198,13 +198,13 @@ function ExperienceSection() {
                   onClick={() => setOpen(isOpen && !window.matchMedia("(hover: hover)").matches ? null : e.id)}
                   onPointerEnter={(ev) => { if (ev.pointerType === "mouse") setOpen(e.id); }}
                   aria-expanded={isOpen}
-                  className="group grid w-full grid-cols-[1fr_auto] items-center gap-4 py-6 text-left focus-visible:outline-2 focus-visible:outline-accent-lime"
+                  className="group grid w-full grid-cols-1 items-center gap-1 py-6 text-left sm:grid-cols-[1fr_auto] sm:gap-6 focus-visible:outline-2 focus-visible:outline-accent-lime"
                 >
                   <div>
                     <Heading level={3} className={isOpen ? "text-accent-yellow" : ""}>{pick(lang, e.role, e.role_pt)}</Heading>
                     <Text variant="muted" className="mt-1">{e.company}, {pick(lang, e.location, e.location_pt)}</Text>
                   </div>
-                  <Text variant="caption">{pick(lang, e.period, e.period_pt)}</Text>
+                  <Text variant="muted">{pick(lang, e.period, e.period_pt)}</Text>
                 </button>
                 <AnimatePresence initial={false}>
                   {isOpen && (
@@ -289,19 +289,19 @@ function About() {
       </motion.section>
 
       <motion.section variants={fadeUp} id="contato" className="scroll-mt-24">
-        <div className="mx-auto grid max-w-7xl gap-8 px-6 py-6 md:grid-cols-[1fr_2fr] md:py-8">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-6 py-6 md:grid-cols-[1fr_2fr] md:py-8">
           <div>
             <Heading level={2} uppercase>{t.letsTalk}</Heading>
           </div>
-          <div className="flex flex-wrap content-start gap-3">
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
             {[
               ["Behance", s?.github],
               ["WhatsApp", s?.whatsapp && `https://wa.me/${s.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(pick(lang, s.whatsapp_message, s.whatsapp_message_pt))}`],
               ["LinkedIn", s?.linkedin],
               ["Instagram", s?.instagram],
             ].map(([label, url]) => url ? (
-              <a key={label} href={url} target="_blank" rel="noreferrer">
-                <Magnetic><Button variant="outline" size="lg" tabIndex={-1}>{label}</Button></Magnetic>
+              <a key={label} href={url} target="_blank" rel="noreferrer" className="flex h-16 items-center justify-center rounded-lg border border-border bg-surface font-display text-lg font-bold transition-colors hover:border-accent-yellow hover:text-accent-yellow focus-visible:outline-2 focus-visible:outline-accent-lime">
+                {label}
               </a>
             ) : null)}
           </div>
