@@ -73,7 +73,7 @@ function ProjectContent() {
   const { lang, t } = useLanguage();
   const { data: p } = useSuspenseQuery(projectQuery(slug));
   if (!p) return <ProjectNotFound />;
-  const images = [p.cover_image, ...p.gallery_images].filter(Boolean);
+  const images = [...new Set([p.cover_image, ...p.gallery_images])].filter(Boolean);
   const { data: all } = useSuspenseQuery(projectsQuery);
   const idx = all.findIndex((x) => x.slug === p.slug);
   const next = all.length > 1 ? all[(idx + 1) % all.length] : null;
